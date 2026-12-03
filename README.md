@@ -7,11 +7,14 @@ unusually alike. TraceLens reads every submission in a folder, compares every pa
 ranks them from most to least similar and highlights the shared passages, so a
 reviewer can quickly see what is shared and decide what it means.
 
+**Live demo:** https://spidertrace.vercel.app (click **Sample essays**)
+
 ![Ranked list of similar pairs](docs/images/ranked-pairs.png)
 
 ## Contents
 
 - [Quick start](#quick-start)
+- [Online version](#online-version)
 - [Features](#features)
 - [Screenshots](#screenshots)
 - [How it works](#how-it-works)
@@ -50,6 +53,18 @@ in the terminal. Click **Sample essays** for a ready-made demo.
 | `--top N` | Number of pairs to print (default 15) |
 | `--port N` | Port for the web app (default 8000) |
 | `--no-browser` | Start the web app without opening a browser |
+
+## Online version
+
+https://spidertrace.vercel.app runs the same Python code inside the visitor's browser
+using [Pyodide](https://pyodide.org), so there is no backend server and submissions are
+never uploaded. It needs an internet connection to load, and it has no folder path box:
+use **Pick a folder** or **Pick files** instead.
+
+To build and publish it (the second command needs a Vercel account):
+
+    python deploy/build.py
+    npx vercel deploy --prod --cwd dist
 
 ## Features
 
@@ -174,9 +189,11 @@ exports and the web server.
       report.py          CSV and HTML export
       lab.py             Cheat Lab
       server.py          local web server
+      browser.py         same request handling for the online version
     web/                 interface (HTML, CSS, JavaScript, offline fonts and licences)
     samples/             demo essays, programs and a question paper
     tests/               automated tests
+    deploy/              builds the online version
     docs/                guide and screenshots
 
 **Built with:** the Python standard library, plain HTML, CSS and JavaScript, and SVG.
@@ -187,8 +204,8 @@ A longer explanation of the algorithms is in [docs/VIVA_GUIDE.md](docs/VIVA_GUID
 
 ## Privacy and security
 
-- Everything runs on your own computer. Submissions are never uploaded anywhere.
-- The server accepts connections only from the same computer.
+- Analysis runs on your own computer (or inside your browser online). Submissions are never uploaded.
+- The local server accepts connections only from the same computer.
 - File contents are shown as plain text, never executed as HTML.
 - Only reviewer decisions are saved, in a local `decisions.json` file.
 

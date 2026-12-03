@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 decisions.json
 decisions.json.tmp
+dist/
