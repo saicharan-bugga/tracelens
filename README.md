@@ -1,49 +1,130 @@
 # TraceLens: Assignment Similarity Detector
 
-Reads every submission in a folder, compares every pair, ranks them from most to
-least similar and highlights the shared passages, so a teacher can read the
-evidence and decide what it means.
+> Your friendly neighbourhood similarity detector: it shows the evidence, a human decides.
 
-## Run it
+Teachers handling large classes find it hard to notice when two submissions are
+unusually alike. TraceLens reads every submission in a folder, compares every pair,
+ranks them from most to least similar and highlights the shared passages, so a
+reviewer can quickly see what is shared and decide what it means.
 
-Needs Python 3.9 or newer (tested on 3.14). **No installation of packages is required.**
+![Ranked list of similar pairs](docs/images/ranked-pairs.png)
 
+## Contents
+
+- [Quick start](#quick-start)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [How it works](#how-it-works)
+- [Inputs and outputs](#inputs-and-outputs)
+- [Edge cases handled](#edge-cases-handled)
+- [Sample data](#sample-data)
+- [Tests](#tests)
+- [Project structure](#project-structure)
+- [Privacy and security](#privacy-and-security)
+- [Limits](#limits)
+
+## Quick start
+
+You need Python 3.9 or newer (tested on 3.14). **No packages need to be installed**,
+and the app works without an internet connection.
+
+    git clone https://github.com/saicharan-bugga/tracelens.git
+    cd tracelens
     python app.py
 
-or double-click `run.bat`. The browser opens at `http://127.0.0.1:8000`
-(if that port is busy, the next free one is used and printed in the window).
-Click **Sample essays** for a ready-made demo.
+On Windows you can also double-click `run.bat`. The browser opens at
+`http://127.0.0.1:8000`. If that port is busy, the next free one is used and printed
+in the terminal. Click **Sample essays** for a ready-made demo.
 
-Terminal version:
+### Terminal mode
 
     python app.py --folder samples/essays --template samples/template
     python app.py --folder samples/code --csv result.csv --html report.html
 
-Tests:
+| Option | Meaning |
+|---|---|
+| `--folder PATH` | Check this folder in the terminal |
+| `--template PATH` | Folder holding the question paper or starter code |
+| `--csv FILE` | Save the ranking as CSV |
+| `--html FILE` | Save a printable report |
+| `--top N` | Number of pairs to print (default 15) |
+| `--port N` | Port for the web app (default 8000) |
+| `--no-browser` | Start the web app without opening a browser |
 
-    python -m unittest
+## Features
+
+| Feature | What it does |
+|---|---|
+| **Ranked pairs** | Every comparable pair, most similar first, with a verdict |
+| **Side-by-side evidence** | Orange marks word-for-word copying, teal marks copying that was edited |
+| **Sees through disguises** | Capitals, punctuation, synonym swaps, shuffled order, filler sentences, renamed variables |
+| **Tampering signs** | Reports invisible characters and look-alike foreign letters |
+| **Fewer false alarms** | Ignores the question paper, quotations, reference lists and class-wide phrases |
+| **Copy groups** | Finds rings of students and draws them as a network with a heat map |
+| **Patchwork detection** | Flags a file stitched together from several others |
+| **Cheat Lab** | Disguise a text live and see whether it is still caught |
+| **Reviewer decisions** | Record "confirmed", "dismissed" or "discuss" with a note |
+| **Exports** | CSV ranking and printable HTML report |
+
+## Screenshots
+
+### The web of copying
+
+![Copy network and heat map](docs/images/class-map.png)
+
+### Cheat Lab
+
+Here the text was disguised with synonyms, shuffled sentences and look-alike
+letters. A simple identical-sentence check finds 0%, while TraceLens reports 98.9%.
+
+![Cheat Lab result](docs/images/cheat-lab.png)
+
+## How it works
+
+1. **Read** every file safely. A bad file is reported and never stops the run.
+2. **Clean** the text: lower case, remove invisible characters, restore look-alike
+   letters, drop very common words, cut word endings and merge common synonyms.
+   In program code, comments are dropped and every variable name becomes `ID`.
+3. **Ignore** text that is allowed to match: the question paper, quotations,
+   references and phrases most of the class uses.
+4. **Fingerprint**: cut the tokens into k-grams, hash them with a Rabin-Karp rolling
+   hash and keep a selection by *winnowing*. Only files sharing a fingerprint are aligned.
+5. **Align** matching k-grams into the longest shared passages.
+6. **Score** each pair and explain the reasons in plain English.
+
+| | Essays | Program code |
+|---|---|---|
+| k-gram length / window | 4 / 4 | 8 / 4 |
+| Shared run guaranteed to be noticed | 7 meaningful words | 11 tokens |
+| Not judged below | 25 meaningful words | 30 tokens |
+| Score reduced below | 55 meaningful words | 100 tokens |
+| Score | 55% containment + 25% average coverage + 20% TF-IDF cosine | 70% containment + 30% average coverage |
+
+*Containment* is the larger of "how much of A is in B" and "how much of B is in A".
+Identical files that are long enough to judge score 100%.
+
+| Similarity | Verdict |
+|---|---|
+| 70% and above | High overlap |
+| 40% to below 70% | Needs review |
+| 18% to below 40% | Minor overlap |
+| Below 18% | No concern |
 
 ## Inputs and outputs
 
-| Input | Output |
-|---|---|
-| A folder path, a picked folder, or picked files | Ranked list of every comparable pair |
-| `.txt` `.md` `.docx`, `.pdf` (only if `pypdf` is installed) | Similarity %, "A found in B %", "B found in A %", verdict |
-| Code: `.py` `.java` `.c` `.cpp` `.cs` `.js` `.ts` `.go` `.kt` `.php` | Side-by-side highlighted passages with reasons |
-| Optional question paper or starter code | Copy network, heat map, per-file originality |
-| Flag threshold and two ignore switches | CSV file, printable HTML report, saved reviewer decisions |
+**Inputs**
 
-## What makes it different
+- A folder path, a picked folder, or picked files (up to 300 files, 5 MB each)
+- Text and documents: `.txt` `.md` `.docx`, and `.pdf` if the optional `pypdf` package is installed
+- Code: `.py` `.java` `.c` `.h` `.cpp` `.cc` `.cs` `.js` `.ts` `.go` `.kt` `.php`
+- Optional question paper or starter code, a flag threshold and two "ignore" switches
 
-- **Sees through disguises:** capitals, punctuation, synonym swaps, shuffled order,
-  inserted filler, invisible characters, look-alike foreign letters, renamed variables.
-- **Reports the tricks themselves** as tampering signs.
-- **Avoids false alarms:** ignores the question paper, quotations, reference lists and
-  class-wide phrases; does not judge empty or tiny files; lowers scores for short ones.
-- **Patchwork detection:** shows when one file is stitched together from several others.
-- **Copy groups:** finds rings of students, drawn as a network.
-- **Cheat Lab:** disguise a text live and watch whether it is still caught.
-- **Human in charge:** every score comes with reasons, and the reviewer records a decision.
+**Outputs**
+
+- Similarity percentage, "A found in B", "B found in A" and a verdict for each pair
+- Highlighted matching passages with reasons
+- Copy network, heat map and per-file originality
+- CSV file, HTML report and saved reviewer decisions
 
 ## Edge cases handled
 
@@ -53,12 +134,34 @@ Tests:
 | Very short file | "Too short", not judged; identical tiny files are only mentioned |
 | Short file | Compared, score reduced, marked "short" |
 | Damaged, binary, unsupported or oversized file | Listed as "Unreadable" with the reason |
-| Unusual encodings (UTF-16, Windows-1252) | Decoded |
+| UTF-16 or Windows-1252 text | Decoded |
 | Missing, empty or wrong folder path | Clear message |
 | Fewer than two usable files | Warning instead of results |
-| Mixed essays and code | Each compared only with its own kind |
+| Essays and code mixed together | Each compared only with its own kind |
 
-## Structure
+## Sample data
+
+`samples/essays` contains ten fictional submissions on water conservation:
+
+| Files | What they show | Result with the question paper ignored |
+|---|---|---|
+| 01 and 02 | Plain copy and paste | High overlap (84.0%) |
+| 02 and 03 | Synonyms, reordering and hidden characters | High overlap (84.7%) |
+| 05 and 06 | File 06 is stitched from two students | Needs review (68.2%) |
+| 08, 09, 10 | Too short, empty and damaged | Reported, not scored |
+
+`samples/code` contains a program, a copy with renamed variables (flagged) and an
+independent solution to the same task (not flagged).
+
+## Tests
+
+    python -m unittest
+
+26 automated tests cover identical and unrelated files, each disguise, empty and
+damaged files, templates and quotations, the rolling hash, the winnowing guarantee,
+exports and the web server.
+
+## Project structure
 
     app.py               start the web app or the terminal version
     tracelens/
@@ -71,17 +174,30 @@ Tests:
       report.py          CSV and HTML export
       lab.py             Cheat Lab
       server.py          local web server
-    web/                 interface (HTML, CSS, JavaScript, offline fonts and their licences)
+    web/                 interface (HTML, CSS, JavaScript, offline fonts and licences)
     samples/             demo essays, programs and a question paper
     tests/               automated tests
-    docs/VIVA_GUIDE.md   explanation, demo script and questions with answers
+    docs/                guide and screenshots
+
+**Built with:** the Python standard library, plain HTML, CSS and JavaScript, and SVG.
+The Bangers and Barlow fonts are used under the SIL Open Font License
+(see `web/licences`).
+
+A longer explanation of the algorithms is in [docs/VIVA_GUIDE.md](docs/VIVA_GUIDE.md).
+
+## Privacy and security
+
+- Everything runs on your own computer. Submissions are never uploaded anywhere.
+- The server accepts connections only from the same computer.
+- File contents are shown as plain text, never executed as HTML.
+- Only reviewer decisions are saved, in a local `decisions.json` file.
 
 ## Limits
 
-It compares only the files you give it (not the internet). It will not catch a full
-rewrite in new words, translation, or copied ideas. Synonym handling uses a small
-built-in list, and the word-ending rules are for English. Very short programs that
-solve a textbook task in the same way can look alike. A high score is a reason to
-read both files, not proof of copying.
+- It compares only the files you give it, not the internet.
+- A complete rewrite in new words, a translation or copied ideas will not be caught.
+- The synonym list is small and the word-ending rules are for English.
+- Very short programs that solve a textbook task in the same way can look alike.
+- It cannot tell who copied from whom.
 
-Everything runs on your own computer. Submissions are never uploaded anywhere.
+A high score is a reason to read both files, not proof of copying.
