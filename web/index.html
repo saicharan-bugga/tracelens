@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceLens - Assignment Similarity Detector</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <svg class="corner left" viewBox="0 0 260 220" aria-hidden="true"><path d="M0 0L260 0M0 0L253 58M0 0L234 113M0 0L203 162M0 0L162 203M0 0L113 234M0 0L58 253M0 0L0 260M36 0Q30 3 35 8Q29 10 32 15Q26 16 28 22Q22 22 22 28Q16 26 15 32Q10 29 8 35Q3 30 0 36M71 0Q61 7 69 16Q58 20 64 31Q52 33 56 44Q43 43 44 56Q33 52 31 64Q20 58 16 69Q7 61 0 71M107 0Q91 10 104 24Q87 30 96 46Q78 49 84 67Q65 65 67 84Q49 78 46 96Q30 87 24 104Q10 91 0 107M142 0Q122 14 139 32Q116 40 128 62Q104 65 111 89Q87 87 89 111Q65 104 62 128Q40 116 32 139Q14 122 0 142M178 0Q152 17 174 40Q145 51 160 77Q130 81 139 111Q108 108 111 139Q81 130 77 160Q51 145 40 174Q17 152 0 178M214 0Q183 21 208 48Q173 61 193 93Q156 98 167 133Q130 130 133 167Q98 156 93 193Q61 173 48 208Q21 183 0 214M249 0Q213 24 243 55Q202 71 225 108Q182 114 195 155Q152 152 155 195Q114 182 108 225Q71 202 55 243Q24 213 0 249"/></svg>
+  <svg class="corner right" viewBox="0 0 260 220" aria-hidden="true"><path d="M260 0L260 260M260 0L202 253M260 0L147 234M260 0L98 203M260 0L57 162M260 0L26 113M260 0L7 58M260 0L0 0M260 36Q257 30 252 35Q250 29 245 32Q244 26 238 28Q238 22 232 22Q234 16 228 15Q231 10 225 8Q230 3 224 0M260 71Q253 61 244 69Q240 58 229 64Q227 52 216 56Q217 43 204 44Q208 33 196 31Q202 20 191 16Q199 7 189 0M260 107Q250 91 236 104Q230 87 214 96Q211 78 193 84Q195 65 176 67Q182 49 164 46Q173 30 156 24Q169 10 153 0M260 142Q246 122 228 139Q220 116 198 128Q195 104 171 111Q173 87 149 89Q156 65 132 62Q144 40 121 32Q138 14 118 0M260 178Q243 152 220 174Q209 145 183 160Q179 130 149 139Q152 108 121 111Q130 81 100 77Q115 51 86 40Q108 17 82 0M260 214Q239 183 212 208Q199 173 167 193Q162 156 127 167Q130 130 93 133Q104 98 67 93Q87 61 52 48Q77 21 46 0M260 249Q236 213 205 243Q189 202 152 225Q146 182 105 195Q108 152 65 155Q78 114 35 108Q58 71 17 55Q47 24 11 0"/></svg>
+  <div class="hanger" aria-hidden="true"><i></i><svg viewBox="0 0 44 52" width="46" height="54"><path class="legs" d="M17 20L8 13 6 3M17 24L5 21 1 13M17 28L5 32 2 42M18 31L10 40 10 49M27 20L36 13 38 3M27 24L39 21 43 13M27 28L39 32 42 42M26 31L34 40 34 49"/><ellipse cx="22" cy="31" rx="7" ry="10"/><circle cx="22" cy="18" r="5.5"/></svg></div>
+  <div class="title">
+    <svg class="emblem" viewBox="0 0 44 52" aria-hidden="true"><path class="legs" d="M17 20L8 13 6 3M17 24L5 21 1 13M17 28L5 32 2 42M18 31L10 40 10 49M27 20L36 13 38 3M27 24L39 21 43 13M27 28L39 32 42 42M26 31L34 40 34 49"/><ellipse cx="22" cy="31" rx="7" ry="10"/><circle cx="22" cy="18" r="5.5"/></svg>
+    <h1>TraceLens</h1>
+  </div>
+  <p class="tagline">Your friendly neighbourhood similarity detector</p>
+  <p class="sub">Assignment Similarity Detector &bull; it shows the evidence, a human decides</p>
+  <svg class="skyline" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path class="far" d="M0 90V18H50V90V22H94V90V30H156V90V34H205V90V37H257V90V48H318V90V36H355V90V46H406V90V49H476V90V29H511V90V17H568V90V23H622V90V38H685V90V29H728V90V28H795V90V19H857V90V47H909V90V35H974V90V31H1031V90V52H1093V90V28H1132V90V22H1174V90V44H1233V90Z"/><path class="near" d="M0 90V60H78V90V50H162V90V42H244V90V57H338V90V45H409V90V71H503V90V59H550V90V57H611V90V44H697V90V54H790V90V69H842V90V49H933V90V72H1002V90V54H1069V90V68H1160V90V66H1242V90Z"/><path class="lights" d="M7 68h5v6h-5zM20 81h5v6h-5zM169 63h5v6h-5zM208 76h5v6h-5zM221 63h5v6h-5zM358 79h5v6h-5zM371 66h5v6h-5zM384 79h5v6h-5zM510 80h5v6h-5zM523 80h5v6h-5zM536 80h5v6h-5zM557 65h5v6h-5zM583 65h5v6h-5zM596 78h5v6h-5zM618 78h5v6h-5zM631 78h5v6h-5zM644 78h5v6h-5zM717 62h5v6h-5zM810 77h5v6h-5zM875 70h5v6h-5zM953 80h5v6h-5zM1022 75h5v6h-5zM1048 62h5v6h-5z"/></svg>
+</header>
+
+<main>
+  <section class="card" id="input">
+    <h2>Choose submissions</h2>
+    <div class="path">
+      <label class="grow">Folder path
+        <input type="text" id="folder" placeholder="C:\Users\you\Desktop\submissions">
+      </label>
+      <button id="runFolder" class="primary">Check folder</button>
+    </div>
+    <div class="divider"><span>or upload</span></div>
+    <div class="tiles">
+      <label class="tile"><b>Pick a folder</b><small>All files inside it are checked</small><input type="file" id="pickFolder" webkitdirectory multiple></label>
+      <label class="tile"><b>Pick files</b><small>Text, Word, PDF or program files</small><input type="file" id="pickFiles" multiple></label>
+      <label class="tile optional"><b>Question paper <em>optional</em></b><small>Choose first: this text is ignored</small><input type="file" id="templates" multiple></label>
+    </div>
+    <div class="toolbar">
+      <div class="group">
+        <label class="check"><input type="checkbox" id="ignoreQuotes" checked> Ignore quotations and reference list</label>
+        <label class="check"><input type="checkbox" id="ignoreCommon" checked> Ignore phrases most of the class uses</label>
+      </div>
+      <div class="group">
+        <span class="demo">Try a demo</span>
+        <button data-sample="essays">Sample essays</button>
+        <button data-sample="code">Sample programs</button>
+      </div>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <nav id="tabs">
+    <button data-tab="pairs" class="active">Ranked pairs</button>
+    <button data-tab="map">Class map</button>
+    <button data-tab="files">Files</button>
+    <button data-tab="lab">Cheat Lab</button>
+    <button data-tab="how">How it works</button>
+  </nav>
+
+  <div id="warnings"></div>
+
+  <section class="tab" id="tab-pairs">
+    <div class="empty needs-data">Run a check (or try a demo) to see results.</div>
+    <div class="has-data" hidden>
+      <div id="sense" class="sense" role="status" hidden></div>
+      <div id="stats" class="stats"></div>
+      <div class="card">
+        <h2>Suspect list</h2>
+        <div class="row">
+          <label>Flag pairs at or above <output id="thresholdValue">40%</output>
+            <input type="range" id="threshold" min="10" max="90" value="40" step="5">
+          </label>
+          <label>Find a file <input type="search" id="filter" placeholder="name"></label>
+          <label class="check"><input type="checkbox" id="flaggedOnly"> Flagged only</label>
+          <a class="button" href="/api/export.csv">Download CSV</a>
+          <a class="button" href="/api/report.html">Download report</a>
+        </div>
+        <div class="scroll"><table id="pairTable"></table></div>
+      </div>
+      <div id="detail" class="card" hidden></div>
+    </div>
+  </section>
+
+<section class="tab" id="tab-map" hidden>
+    <div class="empty needs-data">Run a check first.</div>
+    <div class="has-data" hidden>
+      <div class="card"><h2>The web of copying</h2>
+        <p class="hint">A line joins two files that cross the threshold. Click a line to see the evidence.</p>
+        <div id="network"></div><div id="clusters"></div></div>
+      <div class="card"><h2>Heat map</h2>
+        <p class="hint">Darker means more similar. Click a square to open that pair.</p>
+        <div class="scroll"><div id="heat"></div></div></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-files" hidden>
+    <div class="empty needs-data">Run a check first.</div>
+    <div class="has-data" hidden>
+      <div class="card"><div class="scroll"><table id="fileTable"></table></div></div>
+      <div id="docDetail" class="card" hidden></div>
+    </div>
+  </section>
+
+<section class="tab" id="tab-lab" hidden>
+    <div class="card">
+      <h2>Cheat Lab: try to fool the detector</h2>
+      <label>Original text
+        <textarea id="labText" rows="7">Water is the most important natural resource on our planet. Every city needs a steady supply of clean water for homes, farms and factories. Rainwater harvesting is a simple method that helps people store water during the monsoon season. When rooftops collect rain and send it into underground tanks, the pressure on rivers and borewells decreases. Schools can teach students to repair leaking taps and avoid waste. If every family saves a small amount each day, the whole community will benefit during dry summers. Local councils can also publish monthly usage charts so that citizens notice sudden leaks, compare neighbourhoods fairly and celebrate genuine progress together.</textarea>
+      </label>
+      <fieldset id="attacks">
+        <legend>Disguises a student might try</legend>
+        <label class="check"><input type="checkbox" value="synonyms" checked> Swap words for synonyms</label>
+        <label class="check"><input type="checkbox" value="shuffle" checked> Shuffle sentence order</label>
+        <label class="check"><input type="checkbox" value="filler"> Insert unrelated sentences</label>
+        <label class="check"><input type="checkbox" value="shout"> CAPITALS, no commas</label>
+        <label class="check"><input type="checkbox" value="lookalike" checked> Look-alike foreign letters</label>
+        <label class="check"><input type="checkbox" value="invisible"> Hidden zero-width characters</label>
+        <label class="check"><input type="checkbox" value="trim"> Copy only the first half</label>
+      </fieldset>
+      <button id="runLab" class="primary">Disguise and detect</button>
+      <p id="labStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div id="labResult" class="card" hidden></div>
+  </section>
+
+
+  <section class="tab" id="tab-how" hidden>
+    <div class="card prose">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Read</b> every file. Unreadable, empty or very short files are reported, never crash the run.</li>
+        <li><b>Clean</b>: lower case, remove invisible characters, convert look-alike letters, drop filler words, reduce words to a root and merge common synonyms. In code, comments are removed and every variable becomes <code>ID</code>.</li>
+        <li><b>Ignore</b> the question paper, quotations, references and phrases most of the class uses.</li>
+        <li><b>Fingerprint</b>: cut into k-grams, hash them with a Rabin-Karp rolling hash, and keep a few with <i>winnowing</i>. Only files that share a fingerprint are aligned.</li>
+        <li><b>Align</b>: grow matching k-grams into the longest shared passages.</li>
+        <li><b>Score</b> (essays): 55% containment + 25% average coverage + 20% TF-IDF topic similarity. Code: 70% containment + 30% average coverage.</li>
+        <li><b>Explain</b>: highlight passages. Orange is word for word; teal is the same after undoing edits.</li>
+      </ol>
+      <p><b>Limits:</b> a complete rewrite in new words, translation, or ideas copied without wording will not be caught. It compares only the files you give it, not the internet. A high score is a reason to read, not proof.</p>
+    </div>
+  </section>
+</main>
+<footer>TraceLens &bull; spotting webs of copying &bull; everything stays on this computer</footer>
+<script src="/app.js"></script>
+</body>
+</html>
