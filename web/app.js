@@ -399,3 +399,16 @@ if (wanted === "essays" || wanted === "code") {
   analyse(async () => ({ sample: wanted })).then(() => view && showTab(view));
 }
 if (wanted === "lab") { showTab("lab"); $("#runLab").click(); }
+
+/* ------------------------------------------------------------ opening animation */
+
+const intro = $("#intro");
+if (intro) {
+  const close = () => {
+    intro.remove();
+    document.removeEventListener("keydown", close);
+  };
+  intro.addEventListener("click", close);
+  document.addEventListener("keydown", close);
+  intro.addEventListener("animationend", (e) => { if (e.target === intro) close(); });
+}

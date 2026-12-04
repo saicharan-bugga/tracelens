@@ -80,6 +80,7 @@ To build and publish it (the second command needs a Vercel account):
 | **Cheat Lab** | Disguise a text live and see whether it is still caught |
 | **Reviewer decisions** | Record "confirmed", "dismissed" or "discuss" with a note |
 | **Exports** | CSV ranking and printable HTML report |
+| **Spider-hero theme** | Comic-style interface with a short opening animation (click or press a key to skip) |
 
 ## Screenshots
 

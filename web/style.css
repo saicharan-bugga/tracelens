@@ -142,3 +142,26 @@ legend { padding: 2px 12px; background: var(--gold); border: 2px solid var(--ink
   .card { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .hanger, .sense.alert { animation: none; } .tile { transition: none; } }
+
+/* ---------- opening animation (plays on every load, ends by itself) ---------- */
+#intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer;
+  background: radial-gradient(circle at 50% 50%, #ee2b45, var(--red) 40%, #4d0512);
+  animation: intro-out .6s cubic-bezier(.7, 0, .3, 1) 3s forwards; }
+@keyframes intro-out { from { clip-path: circle(150% at 50% 50%); } to { clip-path: circle(0% at 50% 50%); visibility: hidden; } }
+.iweb { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.4; opacity: .5; }
+.iweb path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s ease-out var(--d) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.swinger { position: absolute; top: -8vh; left: 50%; width: 0; display: flex; flex-direction: column; align-items: center; z-index: 2;
+  transform-origin: top center; transform: rotate(68deg); animation: slinger 2.3s cubic-bezier(.45, .05, .55, .95) .25s forwards; }
+.swinger i { width: 3px; height: 50vh; background: #fff; box-shadow: 0 0 6px #fff; }
+.hero { width: clamp(100px, 22vh, 210px); height: auto; margin-top: -4px; flex: none; filter: drop-shadow(8px 10px 0 rgba(0,0,0,.35)); }
+@keyframes slinger { to { transform: rotate(-105deg); } }
+.thwip { position: absolute; top: 16%; right: 12%; padding: 8px 22px; background: var(--gold); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  font: 400 clamp(28px, 6vw, 58px)/1 var(--display); letter-spacing: 3px; opacity: 0; animation: pop 1.2s ease-out .35s forwards; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.2) rotate(-25deg); } 25% { opacity: 1; transform: scale(1.15) rotate(10deg); } 40%, 80% { opacity: 1; transform: scale(1) rotate(8deg); } 100% { opacity: 0; transform: scale(1) rotate(8deg); } }
+.ititle { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; z-index: 3; opacity: 0; animation: slam .55s cubic-bezier(.2, 1.6, .4, 1) 1.25s forwards; }
+.ititle b { display: block; font: 400 clamp(60px, 13vw, 150px)/1 var(--display); letter-spacing: 6px; color: #fff; -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 8px 8px 0 var(--blue), 13px 13px 0 var(--ink); }
+.ititle span { display: inline-block; margin-top: 18px; padding: 4px 18px; background: var(--ink); color: var(--gold); font: 400 22px var(--display); letter-spacing: 2px; }
+@keyframes slam { from { opacity: 0; transform: scale(3) rotate(8deg); } to { opacity: 1; transform: scale(1) rotate(-2deg); } }
+#skipIntro { position: absolute; right: 22px; bottom: 20px; z-index: 4; font-size: 17px; }
+@media (prefers-reduced-motion: reduce) { #intro { display: none; } }
